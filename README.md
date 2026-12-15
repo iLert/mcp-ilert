@@ -1,24 +1,21 @@
 # ilert MCP server
 
-[![Install MCP Server](https://cursor.com/deeplink/mcp-install-light.svg)](https://cursor.com/en/install-mcp?name=ilert&config=eyJ0eXBlIjoic3RyZWFtYWJsZUh0dHAiLCJ1cmwiOiJodHRwczovL21jcC5pbGVydC5jb20vbWNwIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyIHtZT1VSLUlMRVJULUFQSS1LRVktSEVSRX0ifX0%3D)
+The official [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) server for [ilert](https://www.ilert.com/). It lets an AI assistant look up who is on call, work on alerts and incidents, and change your ilert setup.
 
-The official [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) server for ilert.
+ilert hosts the server, so there is nothing to install. It works with any MCP client that supports Streamable HTTP and can send an `Authorization` header.
 
-Enables AI assistants to navigate your alerting and incident management resources on [ilert](https://www.ilert.com/).
+| Setting | Value |
+| --- | --- |
+| URL | `https://mcp.ilert.com/mcp` |
+| Transport | Streamable HTTP |
+| Authentication | An ilert API key, sent as `Authorization: Bearer YOUR_API_KEY` |
 
-The ilert MCP server is remote and uses the [Streamable HTTP transport](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http).
+## Connect your client
 
-## Usage
+1. In [ilert](https://app.ilert.com), click your avatar at the right end of the top bar, choose **API keys** and [create an API key](https://docs.ilert.com/developer-docs/rest-api/api-keys). Select **Read permission**, and add **Write permission** or **Delete permission** only if the assistant should change or delete things.
 
-See the [DOCUMENTATION](https://docs.ilert.com/developer-docs/mcp-server/overview) for instructions on how to connect with the most popular AI agents and coding assistants like Claude, Cline, Cursor and Windsurf.
+2. Add the server to your client. Many clients take the settings as JSON. Field names differ between clients, above all the value of `type`, so check your client's documentation.
 
-For custom integrations or integrating with other MCP clients, follow the instructions below:
-
-1. Log in to the [ilert app](https://app.ilert.com) and open your organization settings.
-
-2. Click on `Profile` > `API Keys` and create a new api key for your user.
-
-3. Add the following configuration to your AI assistant or MCP client (the configuration schema may differ depending on the implementation):
    ```json
    {
      "mcpServers": {
@@ -26,29 +23,56 @@ For custom integrations or integrating with other MCP clients, follow the instru
          "type": "streamableHttp",
          "url": "https://mcp.ilert.com/mcp",
          "headers": {
-           "Authorization": "Bearer {{YOUR-API-KEY}}"
+           "Authorization": "Bearer YOUR_API_KEY"
          }
        }
      }
    }
    ```
-   For clients that don't support remote MCP servers or that haven't implemented the [Streamable HTTP transport](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) yet, you can use a configuration like the following instead:
-   ```json
-   {
-     "mcpServers": {
-       "ilert": {
-         "command": "npx",
-         "args": [
-           "-y",
-           "mcp-remote",
-           "https://mcp.ilert.com/mcp",
-           "--header",
-           "Authorization: Bearer ${ILERT_AUTH_TOKEN}"
-         ],
-         "env": {
-           "ILERT_AUTH_TOKEN": "{{YOUR-API-KEY}}"
-         }
-       }
-     }
-   }
-   ```
+
+   The key you copy from ilert starts with `Bearer `. Replace `YOUR_API_KEY` with only the part after it. If the client asks how to sign in, choose the API key, not OAuth.
+
+3. Ask the assistant: *Show my ilert profile.* It answers with the user your key belongs to.
+
+### Clients without remote servers
+
+If your client only starts local servers, or doesn't send the header, let [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) pass the calls on. It needs Node.js.
+
+```json
+{
+  "mcpServers": {
+    "ilert": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.ilert.com/mcp",
+        "--header",
+        "Authorization: Bearer ${ILERT_AUTH_TOKEN}"
+      ],
+      "env": {
+        "ILERT_AUTH_TOKEN": "YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+## What the assistant can do
+
+- **Alerts:** list and read alerts, create, accept, resolve, escalate and reroute them, add responders and comments
+- **Incidents:** list, declare and update incidents
+- **On-call and setup:** look up who is on call, schedules, escalation policies, alert sources, services and users
+- **The rest of the ilert API:** generic tools look up and call most operations of the [ilert REST API](https://docs.ilert.com/developer-docs/rest-api/api-reference), including creating, changing and deleting your setup
+
+Your client lists the tools with their descriptions.
+
+> [!WARNING]
+> Changes apply at once and can notify people, and a deletion can't be undone. The assistant acts as the user who created the API key, so with an admin's key it can also change and delete users and teams. Keep your client's approval prompt on for the tools that change something, or use a key with only **Read permission**.
+
+The server never returns integration keys or alert source credentials, and it can't reach connectors, service accounts or API keys.
+
+## Documentation
+
+- [ilert MCP server](https://docs.ilert.com/ai-and-agents/mcp/ilert-mcp-server-hosted): what the assistant can and can't do, and security
+- [Connect ilert to an LLM](https://docs.ilert.com/developer-docs/mcp-server/connect-ilert-to-an-llm): steps for specific clients, and troubleshooting
