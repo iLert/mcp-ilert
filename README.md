@@ -12,7 +12,7 @@ ilert hosts the server, so there is nothing to install. It works with any MCP cl
 
 ## Connect your client
 
-1. In [ilert](https://app.ilert.com), click your avatar at the right end of the top bar, choose **API keys** and [create an API key](https://docs.ilert.com/developer-docs/rest-api/api-keys). Select **Read permission**, and add **Write permission** or **Delete permission** only if the assistant should change or delete things.
+1. In [ilert](https://app.ilert.com), click your avatar at the right end of the top bar, choose **API keys** and [create an API key](https://docs.ilert.com/developer-docs/rest-api/api-keys). All three permissions start selected. Clear **Write permission** and **Delete permission** unless the assistant should change or delete things.
 
 2. Add the server to your client. Many clients take the settings as JSON. Field names differ between clients, above all the value of `type`, so check your client's documentation.
 
