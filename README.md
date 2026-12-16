@@ -2,7 +2,7 @@
 
 The official [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) server for [ilert](https://www.ilert.com/). It lets Claude, ChatGPT and other AI agents work with your ilert account.
 
-ilert hosts the server at `https://mcp.ilert.com/mcp`, so there is nothing to install.
+ilert hosts the server at `https://mcp.ilert.com/mcp`, so there is nothing to install. For details, see the [documentation](https://docs.ilert.com/developer-docs/mcp-server/connect-ilert-to-an-llm).
 
 ## Connect your agent
 
