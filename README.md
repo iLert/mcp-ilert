@@ -1,6 +1,6 @@
 # ilert MCP server
 
-The official [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) server for [ilert](https://www.ilert.com/). It lets Claude, ChatGPT and other AI agents work with your ilert account: they look up who is on call, work on alerts and incidents, and change your setup.
+The official [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) server for [ilert](https://www.ilert.com/). It lets Claude, ChatGPT and other AI agents work with your ilert account.
 
 ilert hosts the server, so there is nothing to install.
 
@@ -16,7 +16,7 @@ There are three ways to connect. All three give your agent the same tools.
 
 ### Claude
 
-ilert is listed in Claude's Connectors Directory. Add it there and sign in with your ilert account. You need no API key.
+ilert is listed in Claude's Connectors Directory. [Add ilert to Claude](https://claude.ai/directory/ilert) and sign in with your ilert account. You need no API key.
 
 ### Any client with an API key
 
@@ -39,8 +39,6 @@ ilert is listed in Claude's Connectors Directory. Add it there and sign in with 
    ```
 
    The key you copy from ilert starts with `Bearer `. Replace `YOUR_API_KEY` with only the part after it. Field names differ between clients, above all the value of `type`, so check your client's documentation.
-
-If your client only starts local servers, use the [`mcp-remote` configuration](https://docs.ilert.com/developer-docs/mcp-server/connect-ilert-to-an-llm#clients-without-remote-servers).
 
 ### Any client with OAuth
 
